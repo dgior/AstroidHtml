@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Astroid App</title>
+
+<!-- CSS EXTERNO -->
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<img id="app-logo" src="img/logo.png" alt="Astroid Logo">
+
+
+<!-- INICIO -->
+<div id="inicio-screen" class="screen center-box">
+    <h2>Bienvenido</h2>
+    <button onclick="show('login-screen')">Iniciar Sesión</button>
+    <button onclick="show('register-screen')">Registrarse</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen" class="screen center-box">
+    <h2>Login</h2>
+    <input placeholder="Usuario">
+    <input placeholder="Contraseña" type="password">
+    <button onclick="login()">Entrar</button>
+    <button onclick="show('inicio-screen')">Volver</button>
+</div>
+
+<!-- REGISTRO -->
+<div id="register-screen" class="screen center-box">
+    <h2>Registro</h2>
+    <input placeholder="Usuario">
+    <input placeholder="Correo">
+    <input placeholder="Contraseña" type="password">
+    <button onclick="register()">Crear Cuenta</button>
+    <button onclick="show('inicio-screen')">Volver</button>
+</div>
+
+<!-- CURSOS -->
+<div id="curso-screen" class="screen">
+    <h2 style="text-align:center;">Cursos</h2>
+    <div class="course-container">
+        <div class="panel"><h3>Mis Cursos</h3><div id="misCursos"></div></div>
+        <div class="panel"><h3>Cursos Disponibles</h3><div id="listaCursos"></div></div>
+        <div class="panel"><h3>Lenguajes</h3><ul><li>HTML</li><li>CSS</li><li>JS</li><li>Python</li></ul></div>
+    </div>
+</div>
+
+<!-- TIENDA -->
+<div id="tienda-screen" class="screen">
+
+    <!-- MONEDAS -->
+    <div id="coin-display" class="coin-bar">
+        <span>🐟</span>
+        <span id="coinCount">100</span>
+    </div>
+
+    <h2 style="text-align:center; margin-top:5px;">Tienda</h2>
+
+    <div class="tienda-layout">
+
+        <!-- CAJA GRANDE -->
+        <div id="tienda-contenedor">
+            <div class="tienda-grid" id="ropaLista"></div>
+        </div>
+
+        <!-- PINGÜINO -->
+        <div id="pingu-container">
+            <img class="pingu-layer" id="pingu-base" src="https://i.imgur.com/5cXbU4J.png">
+            <img class="pingu-layer" id="layer-gorro">
+            <img class="pingu-layer" id="layer-camisa">
+            <img class="pingu-layer" id="layer-accesorio">
+        </div>
+
+    </div>
+</div>
+
+<!-- PERFIL -->
+<div id="perfil-screen" class="screen">
+
+    <h2 style="text-align:center; margin-bottom:20px;">Perfil</h2>
+
+    <!-- Avatar + Nombre -->
+    <div class="profile-header">
+        <img id="avatar-img" src="https://i.imgur.com/5cXbU4J.png" class="avatar">
+        <h3 id="profile-username">Usuario Ejemplo</h3>
+        
+        <button id="btn-config" class="config-btn">⚙️</button>
+    </div>
+
+    <!-- Logros -->
+    <h3 style="text-align:center; margin-top:30px;">Logros</h3>
+
+    <div class="logros-container" id="logrosLista">
+        <!-- Logros se agregan desde JS -->
+    </div>
+
+</div>
+
+
+<!-- NAV -->
+<div class="bottom-bar" id="bottom-nav" style="display:none;">
+    <button onclick="showCurso()">Home</button>
+    <button onclick="show('tienda-screen')">Tienda</button>
+    <button onclick="show('perfil-screen')">Perfil</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup-bg">
+    <div class="popup-box">
+        <h3 id="popupTitle">Confirmar compra</h3>
+        <p id="popupPrice"></p>
+        <button onclick="confirmarCompra()" class="ok-btn">Comprar</button>
+        <button onclick="cerrarPopup()" class="cancel-btn">Cancelar</button>
+    </div>
+</div>
+
+<!-- JS EXTERNO -->
+<script src="js/nav.js"></script>
+<script src="js/cursos.js"></script>
+<script src="js/popup.js"></script>
+<script src="js/tienda.js"></script>
+<script src="js/perfil.js"></script>
+
+</body>
+</html>
